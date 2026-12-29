@@ -1,0 +1,53 @@
+# Data of `ddocgraph setup`: what it checks, the install commands it offers and
+# the values it writes into a new project config.
+
+# Checked in this order. `install` maps a package manager to its commands; "sh" is any Linux.
+[[tools]]
+command = "git"
+why = "leaves git-ignored files out of the graph and finds files that change together"
+page = "https://git-scm.com/downloads"
+[tools.install]
+brew = [["brew", "install", "git"]]
+winget = [["winget", "install", "--id", "Git.Git", "-e"]]
+apt-get = [["sudo", "apt-get", "update"], ["sudo", "apt-get", "install", "-y", "git"]]
+dnf = [["sudo", "dnf", "install", "-y", "git"]]
+
+[[tools]]
+command = "dotnet"
+sdk = "10"
+why = "resolves C# references with the compiler (the `roslyn` extractor); not needed without C#"
+page = "https://learn.microsoft.com/dotnet/core/install/"
+[tools.install]
+brew = [["brew", "install", "--cask", "dotnet-sdk@10"]]
+winget = [["winget", "install", "--id", "Microsoft.DotNet.SDK.10", "-e"]]
+apt-get = [["sudo", "apt-get", "update"], ["sudo", "apt-get", "install", "-y", "dotnet-sdk-10.0"]]
+dnf = [["sudo", "dnf", "install", "-y", "dotnet-sdk-10.0"]]
+
+[[tools]]
+command = "ollama"
+why = "runs the embedding model on this machine for `graph_search`; every other tool works without it"
+page = "https://ollama.com/download"
+[tools.install]
+brew = [["brew", "install", "ollama"], ["brew", "services", "start", "ollama"]]
+winget = [["winget", "install", "--id", "Ollama.Ollama", "-e"]]
+sh = [["sh", "-c", "curl -fsSL https://ollama.com/install.sh | sh"]]
+
+# Written as [embedding] into a new config. The url is the standard address of Ollama.
+[embedding]
+url = "http://localhost:11434/api"
+model = "qwen3-embedding:0.6b"
+query_prefix = "Instruct: Given a description of behavior in a codebase, retrieve the source file that implements it\nQuery:"
+dimensions = 1024
+batch_size = 16
+max_concurrency = 1
+retry_attempts = 2
+timeout_seconds = 120
+
+# Written as [roslyn] into a new config.
+[roslyn]
+timeout_seconds = 1800
+
+# Written as [view] into a new config. Port 0 lets the system pick a free port.
+[view]
+host = "127.0.0.1"
+port = 0

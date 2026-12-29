@@ -1,0 +1,43 @@
+[project]
+name = "ddocgraph"
+version = "0.1.0"
+description = "Code knowledge graph for .NET and JavaScript repositories, stored in a local SQLite index"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "D DOC SOFTWARE LTDA" }]
+keywords = ["code-graph", "dependency-graph", "dotnet", "roslyn", "javascript", "mcp"]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]>=2,<3",
+    "networkx",
+    "numpy",
+    "httpx",
+    "sqlglot>=30.40,<31",
+    "starlette",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[project.urls]
+Repository = "https://github.com/dotDocType/ddocGraph"
+Issues = "https://github.com/dotDocType/ddocGraph/issues"
+
+[project.scripts]
+ddocgraph = "ddocgraph.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ddocgraph"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

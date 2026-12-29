@@ -1,0 +1,121 @@
+/* Every value of the design. Components use only var(--...). */
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url(@fontsource-variable/dm-sans/files/dm-sans-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url(@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url(@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url(@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+
+:root {
+  /* header */
+  --header: #0f0f12;
+  --header-field: #141418;
+  --header-border: #2a2a33;
+  --header-text: #fafafa;
+  --header-muted: #a1a1aa;
+  --header-stale: #fbbf24;
+
+  /* surfaces, text, borders */
+  --page: #f5f5f7;
+  --surface: #ffffff;
+  --sunken: #f0f1f3;
+  --text: #1a1a2e;
+  --muted: #5f6b77;
+  --border: #e2e4e9;
+  --divider: #eff0f3;
+  --input-border: #c9ccd1;
+
+  /* actions */
+  --action: #4f46e5;
+  --action-hover: #4338ca;
+  --action-pressed: #3730a3;
+
+  /* the map: indigo is a dependency, red is against the order, light indigo is the selection */
+  --mark: #6366f1;
+  --mark-selected: #3730a3;
+  --band: #c7d2fe;
+  --row-selected: #eef2ff;
+  --layer-a: #3730a3;
+  --layer-b: #818cf8;
+  --against: #b91c1c;
+  --against-surface: #fef2f2;
+
+  /* type */
+  --sans: "DM Sans", system-ui, sans-serif;
+  --display: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-size: 14px;
+  --small: 13px;
+  --code: 12.5px;
+  --title: 20px;
+  --line: 1.55;
+
+  /* spacing, 4 px grid */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+
+  --control: 34px;
+  --radius: 6px;
+  --radius-inner: 4px;
+  --float: 0 4px 16px rgb(15 15 18 / 0.16);
+  --lift: 0 1px 2px rgb(0 0 0 / 0.08);
+  --header-height: 52px;
+  --rail-width: 280px;
+  --panel-width: clamp(340px, 26vw, 520px);
+  --cut: rgb(15 15 18 / 0.14);
+  --scrim: rgb(15 15 18 / 0.5);
+  --quick: 150ms;
+}

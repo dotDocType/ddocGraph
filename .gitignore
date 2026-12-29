@@ -1,0 +1,14 @@
+local/
+*.db
+*.db-wal
+*.db-shm
+*.building
+*.lock
+!uv.lock
+.venv/
+__pycache__/
+.DS_Store
+dotnet/**/bin/
+dotnet/**/obj/
+.impeccable/
+web/node_modules/

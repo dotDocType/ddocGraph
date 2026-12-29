@@ -1,0 +1,4 @@
+<!-- Tells MSBuild which assembly has CachedSdkResolver. The name of the folder and of this file must be the same. -->
+<SdkResolver>
+  <Path>../../DdocGraph.Roslyn.dll</Path>
+</SdkResolver>

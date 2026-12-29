@@ -1,0 +1,5 @@
+{
+  "name": "js-small",
+  "dependencies": {"react": "1", "@reduxjs/toolkit": "1"},
+  "devDependencies": {"jest": "1"}
+}
